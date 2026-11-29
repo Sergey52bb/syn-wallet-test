@@ -2,174 +2,186 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050b14">
 <title>SYN WALLET — DEMO</title>
 <style>
-:root{--bg:#050b14;--panel:#0d1825;--blue:#42b8ff;--lime:#b7f36b;--line:rgba(255,255,255,.09);--muted:#91a7b9}
+:root{--bg:#050b14;--panel:#0d141d;--blue:#4DB8FF;--green:#9cff57;--red:#ff4a4a;--border:rgba(255,255,255,.08)}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:#f4f8fc;font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
-body{min-height:100vh}
-.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:110px;background:radial-gradient(ellipse at 50% -10%,#142e45 0%,#07111d 48%,#050b14 80%)}
+body{background:var(--bg);color:#fff;margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#main_content{flex:1;overflow-y:auto;padding:0 15px 115px;scrollbar-width:none}
+#main_content::-webkit-scrollbar{display:none}
 .screen{display:none}.screen.active{display:block}
-.hero{padding:42px 18px 28px;text-align:center;background:linear-gradient(135deg,#10283eaa,#07111dcc),radial-gradient(circle at 50% 0%,#1b5478,#07111d);background-size:cover;background-position:center;border-radius:0 0 26px 26px;border-bottom:1px solid #42b8ff30;box-shadow:0 12px 30px #0005}
-.brand{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:900}
-.balance-label{font-size:10px;letter-spacing:1.5px;color:#a6b8c8;margin-top:18px}
-.balance{font-size:37px;font-weight:850;margin:5px 0;color:#fff}
-.balance small{font-size:16px;color:var(--muted)}
-.demo-pill{display:inline-block;margin-top:10px;padding:6px 12px;border:1px solid #b7f36b55;border-radius:20px;background:#b7f36b12;color:var(--lime);font-size:9px;font-weight:900;letter-spacing:1px}
-.section-head{display:flex;justify-content:space-between;align-items:center;padding:20px 17px 12px}
-.section-head strong{font-size:16px}.section-head span{font-size:10px;color:var(--muted)}
-.asset-list{padding:0 13px}
-.asset-item{display:flex;align-items:center;gap:10px;padding:11px 10px;margin-bottom:10px;border:1px solid #42b8ff38;border-radius:18px;background:linear-gradient(110deg,#102033,#0b1521);box-shadow:0 0 12px #42b8ff12;min-height:70px}
-.asset-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#1a2a3a;border:1px solid #ffffff15;font-size:21px;font-weight:800}
-.asset-details{flex:1;min-width:0}
-.asset-name{font-size:14px;font-weight:850}
-.asset-symbol{font-size:10px;color:var(--muted);margin-top:3px}
-.ton-badge{display:block;width:max-content;margin-top:4px;padding:2px 7px;border-radius:9px;background:#168bff;color:white;font-size:9px;font-weight:900;letter-spacing:.5px}
-.asset-price{font-size:11px;color:var(--lime);margin-top:4px}
-.asset-right{text-align:right;min-width:62px}.asset-balance{font-size:12px;font-weight:750}.asset-unit{font-size:9px;color:var(--muted);margin-top:4px}
-.chart-btn{width:36px;height:36px;flex:0 0 36px;border-radius:12px;border:1px solid #42b8ff55;background:#42b8ff15;color:var(--blue);font-size:18px}
-.note{margin:15px 14px;padding:12px;border-radius:13px;border:1px solid #b7f36b35;background:#b7f36b0b;color:#b9c9b0;font-size:10px;line-height:1.5}
-.page-title{padding:24px 18px 8px}.page-title h1{font-size:24px;margin:0 0 5px}.page-title p{font-size:12px;color:var(--muted);margin:0}
-.panel{margin:14px;padding:19px;border-radius:22px;background:#0d1a29;border:1px solid var(--line)}
-.panel h2{font-size:16px;margin:0 0 9px}.panel p{font-size:12px;color:var(--muted);line-height:1.5}
-.swap-box{padding:16px;margin-top:12px;border-radius:16px;background:#071321;border:1px solid var(--line)}
-.swap-label{font-size:10px;color:var(--muted);margin-bottom:10px}.swap-value{display:flex;justify-content:space-between;font-size:21px;font-weight:800}
-.token{padding:7px 10px;border-radius:11px;background:#17334a;color:var(--lime);font-size:12px}
-.swap-arrow{margin:-3px auto;position:relative;z-index:1;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#18364d;color:var(--lime);border:3px solid #0d1a29}
-.demo-button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#b7f36b,#8edb43);color:#12200d;font-size:12px;font-weight:900}
-.connect-art{width:112px;height:112px;margin:12px auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1e75a9,#10253a 70%);border:1px solid #42b8ff55;box-shadow:0 0 35px #168bd944;font-size:42px;color:var(--blue)}
-.feature{padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:10px;align-items:center}.feature:last-child{border:0}
-.feature i{font-style:normal;color:var(--lime);font-size:17px}
-nav{position:fixed;z-index:5;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(490px,calc(100% - 28px));height:70px;display:flex;padding:6px;background:#0d1825ed;backdrop-filter:blur(16px);border:1px solid #42b8ff30;border-radius:23px;box-shadow:0 10px 35px #0009}
-nav button{flex:1;border:0;border-radius:16px;background:transparent;color:#7e96aa;font-size:22px}
-nav button span{display:block;font-size:9px;margin-top:3px;font-weight:800}
-nav button.active{background:#b7f36b12;color:var(--lime)}
-.modal{display:none;position:fixed;inset:0;z-index:20;align-items:flex-end;justify-content:center;background:#000c}
-.modal-content{width:min(520px,100%);max-height:85vh;overflow:auto;padding:22px 19px 30px;border-radius:27px 27px 0 0;background:#101e2d;border:1px solid var(--line)}
-.modal-head{display:flex;align-items:center;justify-content:space-between}.modal-head h2{font-size:19px;margin:0}
-.close{width:34px;height:34px;border:0;border-radius:10px;background:#20384d;color:white;font-size:20px}
-.modal-caption{font-size:11px;color:var(--muted);margin:9px 0 14px}
-#coin_chart{width:100%;height:190px;display:block}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
-.stat{padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}
-.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.stat b{font-size:13px}
-@media(min-width:600px){body{padding-top:16px}.app{border:1px solid #ffffff12;border-radius:28px;overflow:hidden;min-height:calc(100vh - 32px)}}
+.subtitle{font-size:11px;color:var(--blue);letter-spacing:2px;font-weight:800;opacity:.95}
+.card{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:25px;margin-bottom:15px}
+.hero{text-align:center;padding:42px 12px 35px;background:radial-gradient(ellipse at 50% 0%,rgba(77,184,255,.22),transparent 65%),linear-gradient(145deg,#101f31,#080f19 70%);border:1px solid rgba(77,184,255,.15);border-radius:0 0 27px 27px;margin:0 -15px 20px}
+.hero-label{font-size:11px;opacity:.55;margin-top:15px;letter-spacing:1px}
+.hero-balance{font-size:38px;margin:5px 0 8px;font-weight:800}
+.demo-pill{display:inline-block;font-size:9px;letter-spacing:1px;color:#071321;background:var(--green);padding:4px 9px;border-radius:20px;font-weight:900;margin-top:10px}
+.address-demo{font-size:11px;color:var(--blue);background:rgba(77,184,255,.1);padding:6px 14px;border-radius:20px;display:inline-block;font-family:monospace;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 12px}
+.section-head strong{font-size:16px}.section-head span{font-size:11px;color:var(--green)}
+.asset-item{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:12px;border:1px solid rgba(77,184,255,.22);box-shadow:0 0 10px rgba(77,184,255,.10);border-radius:20px;margin-bottom:11px;background:rgba(77,184,255,.025)}
+.asset-icon-box{width:43px;height:43px;min-width:43px;display:flex;align-items:center;justify-content:center;background:#1a222c;border-radius:50%;overflow:hidden;border:1px solid var(--border);font-size:21px}
+.asset-icon-img{width:100%;height:100%;object-fit:cover}
+.asset-details{flex:1;margin-left:3px;min-width:0}
+.asset-name{font-weight:800;font-size:15px}
+.asset-price{font-size:12px;opacity:.8;color:var(--green);margin-top:4px}
+.bal-amount{font-weight:700;font-size:13px;text-align:right;min-width:58px}
+.chart-btn{width:38px;height:38px;border-radius:12px;border:1px solid rgba(77,184,255,.35);background:rgba(77,184,255,.12);color:var(--blue);font-size:19px;flex-shrink:0}
+nav{position:fixed;bottom:14px;left:15px;right:15px;height:75px;background:rgba(13,20,29,.97);display:flex;border-radius:26px;border:1px solid var(--border);z-index:100;box-shadow:0 -5px 20px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;opacity:.42;transition:.2s;font-size:25px}
+.nav-item small{font-size:9px;letter-spacing:.4px;font-weight:700}
+.nav-item.active{opacity:1;transform:translateY(-3px);color:var(--green)}
+input{width:100%;padding:17px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:18px;color:#fff;margin-bottom:12px;outline:none;font-size:17px}
+.swap-selector{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border-radius:20px;padding:12px 15px;border:1px solid var(--border)}
+.swap-selector img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.swap-selector span{font-weight:700;flex:1}
+#rev_btn{background:#1a222c;border:1px solid var(--border);color:var(--blue);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:-17px auto;position:relative;font-size:20px}
+.btn-confirm{background:var(--green);color:#071321;padding:17px;border-radius:18px;width:100%;border:none;font-weight:900;margin-top:10px}
+.note{font-size:11px;opacity:.55;text-align:center;line-height:1.5}
+.connect-art{width:155px;height:155px;border-radius:50%;margin:26px auto 15px;display:flex;align-items:center;justify-content:center;font-size:65px;background:radial-gradient(circle,rgba(77,184,255,.23),rgba(77,184,255,.02) 68%);border:1px solid rgba(77,184,255,.2);box-shadow:0 0 35px rgba(77,184,255,.12)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;align-items:flex-end}
+.modal-body{background:#111a27;width:100%;border-radius:32px 32px 0 0;padding:24px 20px 32px;max-height:82vh;overflow-y:auto}
+.coin-stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:15px;padding:13px}
+.coin-stat small{opacity:.55;display:block;margin-bottom:7px;font-size:11px}
+.coin-stat strong{font-size:14px}
+#coin_chart{width:100%;height:180px;display:block;margin-top:12px}
+@media(min-width:600px){#main_content{width:100%;max-width:480px;margin:0 auto}nav{max-width:450px;margin:auto}}
 </style>
 </head>
 <body>
-<div class="app">
-<section id="wallet" class="screen active">
-  <header class="hero">
-    <div class="brand">👛 SYN WALLET</div>
-    <div class="balance-label">DEMO ESTIMATED BALANCE</div>
-    <div class="balance">$1,250.00 <small>USDT</small></div>
-    <div class="demo-pill">● DEMO MODE · TEST DATA</div>
-  </header>
-  <div class="section-head"><strong>Мои активы</strong><span>9 активов · DEMO</span></div>
-  <div id="asset_list" class="asset-list"></div>
-  <div class="note">Демонстрационный интерфейс. Цены, балансы и графики условные. Подключение кошелька, отправка и реальные обмены отключены.</div>
-</section>
-<section id="swap" class="screen">
-  <div class="page-title"><h1>Обмен активов</h1><p>Предварительный просмотр интерфейса · DEMO</p></div>
-  <div class="panel"><h2>🌀 SWAP</h2><p>Макет экрана обмена. Значения приведены только для демонстрации.</p>
-    <div class="swap-box"><div class="swap-label">ОТДАЁТЕ</div><div class="swap-value"><span>10.00</span><span class="token">USDT ▾</span></div></div>
-    <div class="swap-arrow">↓</div>
-    <div class="swap-box"><div class="swap-label">ПОЛУЧАЕТЕ · ПРИМЕР</div><div class="swap-value"><span>4.76</span><span class="token">GRAM ▾</span></div></div>
-    <button class="demo-button" onclick="demoNotice()">ПРЕДПРОСМОТР ОБМЕНА</button>
-    <p id="swap_notice" style="display:none;color:var(--lime)">Это только макет. Реальный обмен не выполняется.</p>
-  </div>
-</section>
-<section id="connect" class="screen">
-  <div class="page-title"><h1>Кошелёк</h1><p>Экран безопасности и статуса · DEMO</p></div>
-  <div class="panel" style="text-align:center">
-    <div class="connect-art">◇</div><h2>Wallet connection</h2>
-    <p>В тестовой версии подключение кошелька отключено.</p>
-    <div style="text-align:left;margin-top:18px">
-      <div class="feature"><i>✓</i><div>Демонстрационный режим включён</div></div>
-      <div class="feature"><i>✓</i><div>Секретные фразы и ключи не запрашиваются</div></div>
-      <div class="feature"><i>✓</i><div>Реальные операции недоступны</div></div>
+<div id="main_content">
+  <section id="scr_wallet" class="screen active">
+    <div class="hero">
+      <div class="subtitle">👛 SYN WALLET</div>
+      <div class="hero-label">ESTIMATED BALANCE</div>
+      <div class="hero-balance">$1,284.50 <span style="font-size:17px">USDT</span></div>
+      <div class="address-demo">DEMO ACCOUNT · NOT CONNECTED</div><br>
+      <span class="demo-pill">DEMO MODE</span>
     </div>
-    <div class="demo-pill">CONNECTION DISABLED</div>
-  </div>
-</section>
+    <div class="section-head"><strong>Мои активы</strong><span>Рынок · пример</span></div>
+    <div id="asset_list"></div>
+  </section>
+
+  <section id="scr_swap" class="screen">
+    <div class="section-head" style="margin-top:22px"><strong>Обмен</strong><span>DEMO</span></div>
+    <div class="card" style="margin-top:10px">
+      <div style="font-size:11px;opacity:.55;margin-bottom:8px">PAY</div>
+      <input type="number" id="sw_val" placeholder="0.0" min="0" oninput="calculateSwap()">
+      <div class="swap-selector"><img id="sw_from_img" src="" alt=""><span id="sw_from_txt">TON</span><span style="flex:0;color:var(--blue)">▼</span></div>
+      <div id="rev_btn">🌀</div>
+      <div style="font-size:11px;opacity:.55;margin:20px 0 8px">RECEIVE</div>
+      <input type="text" id="sw_res" placeholder="0.0" readonly style="color:var(--green)">
+      <div class="swap-selector"><img id="sw_to_img" src="" alt=""><span id="sw_to_txt">USDT</span><span style="flex:0;color:var(--blue)">▼</span></div>
+      <button class="btn-confirm" onclick="demoNotice()">Предварительный расчёт</button>
+      <p class="note">Это демонстрационный калькулятор. Никакие средства не подключаются и не перемещаются.</p>
+    </div>
+  </section>
+
+  <section id="scr_connect" class="screen">
+    <div class="section-head" style="margin-top:22px"><strong>Кошелёк</strong><span>DEMO</span></div>
+    <div class="card" style="text-align:center;margin-top:15px;padding:30px 20px">
+      <div class="subtitle">SECURE WALLET AREA</div>
+      <div class="connect-art">🔐</div>
+      <h3 style="margin:8px 0">Подключение отключено</h3>
+      <p class="note">Это тестовый интерфейс SYN WALLET. Подключение внешних кошельков в демо-версии недоступно.</p>
+      <div style="margin-top:24px;padding:14px;border:1px solid var(--border);border-radius:17px;color:var(--blue);font-size:12px">Статус: DEMO ONLY</div>
+    </div>
+  </section>
 </div>
+
 <nav>
-  <button class="active" onclick="showTab('wallet',this)">📊<span>Активы</span></button>
-  <button onclick="showTab('swap',this)">🌀<span>Обмен</span></button>
-  <button onclick="showTab('connect',this)">💳<span>Кошелёк</span></button>
+  <div class="nav-item active" onclick="showTab('wallet',this)"><span>📊</span><small>КОШЕЛЁК</small></div>
+  <div class="nav-item" onclick="showTab('swap',this)"><span>🌀</span><small>ОБМЕН</small></div>
+  <div class="nav-item" onclick="showTab('connect',this)"><span>💳</span><small>АККАУНТ</small></div>
 </nav>
-<div class="modal" id="chart_modal" onclick="closeChart()">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <div class="modal-head"><h2 id="chart_title">GRAM · TON</h2><button class="close" onclick="closeChart()">×</button></div>
-    <div class="modal-caption">Условный график · демонстрационные данные</div>
-    <canvas id="coin_chart"></canvas>
-    <div class="stat-grid">
-      <div class="stat"><small>Максимум за 24 ч.</small><b id="stat_high">—</b></div>
-      <div class="stat"><small>Минимум за 24 ч.</small><b id="stat_low">—</b></div>
-      <div class="stat"><small>Объём торгов</small><b>DEMO</b></div>
-      <div class="stat"><small>Текущая цена</small><b id="stat_price">—</b></div>
-    </div>
-    <div class="note" style="margin:14px 0 0">График и показатели не отражают реальные рыночные котировки.</div>
+
+<div id="coin_info_modal" class="modal-overlay" onclick="closeInfo()">
+ <div class="modal-body" onclick="event.stopPropagation()">
+  <div style="display:flex;align-items:center;gap:12px">
+   <div id="info_icon" class="asset-icon-box"></div>
+   <div style="flex:1"><div id="info_name" style="font-size:20px;font-weight:800">TON</div><div id="info_symbol" style="opacity:.55;font-size:12px">Toncoin</div></div>
+   <button onclick="closeInfo()" style="background:none;border:0;color:white;font-size:25px">✕</button>
   </div>
+  <div id="info_price" style="font-size:29px;font-weight:800;margin-top:22px">$5.20</div>
+  <div style="color:var(--green);font-size:13px;margin-top:5px">Демонстрационные данные</div>
+  <div style="margin-top:22px;font-weight:700">📈 Пример графика</div>
+  <canvas id="coin_chart"></canvas>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px">
+   <div class="coin-stat"><small>Примерный максимум</small><strong id="info_high">—</strong></div>
+   <div class="coin-stat"><small>Примерный минимум</small><strong id="info_low">—</strong></div>
+  </div>
+  <button class="btn-confirm" onclick="closeInfo()">ЗАКРЫТЬ</button>
+ </div>
 </div>
+
 <script>
+'use strict';
 const assets=[
- {id:'TON',name:'Toncoin',icon:'💎',price:'$2.10',balance:'12.5000'},
- {id:'BTC',name:'Bitcoin',icon:'₿',price:'$95,000',balance:'0.0250'},
- {id:'USDT',name:'Tether',icon:'₮',price:'$1.00',balance:'150.00'},
- {id:'ETH',name:'Ethereum',icon:'◆',price:'$3,200',balance:'0.5000'},
- {id:'SOL',name:'Solana',icon:'◎',price:'$180',balance:'2.5000'},
- {id:'NEAR',name:'Near',icon:'Ⓝ',price:'$5.20',balance:'10.0000'},
- {id:'USDC',name:'USD Coin',icon:'＄',price:'$1.00',balance:'75.00'},
- {id:'DOGE',name:'Dogecoin',icon:'Ð',price:'$0.15',balance:'100.00'},
- {id:'BNB',name:'BNB',icon:'◆',price:'$620',balance:'0.2000'}
+ {id:'TON',name:'Toncoin',price:5.20,balance:'124.0000',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ton/info/logo.png'},
+ {id:'BTC',name:'Bitcoin',price:67250,balance:'0.0120',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/bitcoin/info/logo.png'},
+ {id:'USDT',name:'Tether',price:1,balance:'450.00',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png'},
+ {id:'ETH',name:'Ethereum',price:3520,balance:'0.1800',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png'},
+ {id:'SOL',name:'Solana',price:145,balance:'2.5000',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/solana/info/logo.png'},
+ {id:'NEAR',name:'Near',price:6.1,balance:'12.0000',img:'https://storage.herewallet.app/ft/1010:native.png'},
+ {id:'USDC',name:'USD Coin',price:1,balance:'100.00',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png'},
+ {id:'DOGE',name:'Dogecoin',price:.16,balance:'250.00',img:'https://app.hyperliquid.xyz/coins/DOGE.svg'},
+ {id:'BNB',name:'BNB',price:590,balance:'0.2500',img:'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/binance/info/logo.png'}
 ];
-const list=document.getElementById('asset_list');
-assets.forEach(asset=>{
- const row=document.createElement('div');row.className='asset-item';
- const icon=document.createElement('div');icon.className='asset-icon';icon.textContent=asset.icon;
- const details=document.createElement('div');details.className='asset-details';
- const name=document.createElement('div');name.className='asset-name';name.textContent=asset.id==='TON'?'GRAM':asset.id;
- if(asset.id==='TON'){const badge=document.createElement('span');badge.className='ton-badge';badge.textContent='TON';name.appendChild(badge);}
- const symbol=document.createElement('div');symbol.className='asset-symbol';symbol.textContent=asset.name;
- const price=document.createElement('div');price.className='asset-price';price.textContent=asset.price;
- details.append(name,symbol,price);
- const chart=document.createElement('button');chart.className='chart-btn';chart.type='button';chart.textContent='📈';chart.setAttribute('aria-label','Открыть демо-график '+asset.id);chart.onclick=()=>openChart(asset);
- const right=document.createElement('div');right.className='asset-right';
- const bal=document.createElement('div');bal.className='asset-balance';bal.textContent=asset.balance;
- const unit=document.createElement('div');unit.className='asset-unit';unit.textContent=asset.id==='TON'?'GRAM':asset.id;
- right.append(bal,unit);row.append(icon,details,chart,right);list.appendChild(row);
-});
-function showTab(id,button){
- document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(el=>el.classList.remove('active'));
- if(button)button.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+let swapFrom='TON',swapTo='USDT';
+function money(v,d=2){return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:d});}
+function init(){
+ const list=document.getElementById('asset_list');
+ assets.forEach(asset=>{
+  const row=document.createElement('div');row.className='asset-item';
+  const iconBox=document.createElement('div');iconBox.className='asset-icon-box';
+  const img=document.createElement('img');img.className='asset-icon-img';img.src=asset.img;img.alt=asset.id;img.onerror=()=>{iconBox.textContent='◆';};iconBox.appendChild(img);
+  const details=document.createElement('div');details.className='asset-details';
+  const name=document.createElement('div');name.className='asset-name';name.textContent=asset.id==='TON'?'GRAM':asset.id;
+  if(asset.id==='TON'){const badge=document.createElement('span');badge.textContent='TON';badge.style.cssText='display:block;width:max-content;margin-top:4px;padding:2px 7px;border-radius:10px;background:#168BFF;color:#fff;font-size:9px;font-weight:700';name.appendChild(badge);}
+  const price=document.createElement('div');price.className='asset-price';price.textContent=money(asset.price,asset.price<1?5:2);details.append(name,price);
+  const chart=document.createElement('button');chart.className='chart-btn';chart.type='button';chart.textContent='📈';chart.onclick=()=>openInfo(asset);
+  const bal=document.createElement('div');bal.className='bal-amount';bal.textContent=asset.balance;
+  row.append(iconBox,details,chart,bal);list.appendChild(row);
+ });
+ updateSwapUI();
 }
-function demoNotice(){document.getElementById('swap_notice').style.display='block';}
-function openChart(asset){
- document.getElementById('chart_title').textContent=asset.id==='TON'?'GRAM · TON':asset.id+' · DEMO';
- document.getElementById('stat_price').textContent=asset.price;
- document.getElementById('stat_high').textContent=asset.price;
- document.getElementById('stat_low').textContent=asset.price;
- document.getElementById('chart_modal').style.display='flex';
- requestAnimationFrame(drawDemoChart);
+function showTab(id,el){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const target=document.getElementById('scr_'+id);if(target)target.classList.add('active');
+ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));if(el)el.classList.add('active');
+ document.getElementById('main_content').scrollTop=0;
 }
-function closeChart(){document.getElementById('chart_modal').style.display='none';}
-function drawDemoChart(){
- const canvas=document.getElementById('coin_chart'),rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1,w=rect.width,h=190;
- canvas.width=w*ratio;canvas.height=h*ratio;
- const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
- const pts=[132,119,126,95,108,82,91,68,78,51,61,35];
- ctx.strokeStyle='#b7f36b';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
- pts.forEach((y,i)=>{const x=i*w/(pts.length-1);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
- ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();
- const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(183,243,107,.22)');grad.addColorStop(1,'rgba(183,243,107,0)');ctx.fillStyle=grad;ctx.fill();
+function updateSwapUI(){
+ const from=assets.find(a=>a.id===swapFrom),to=assets.find(a=>a.id===swapTo);
+ document.getElementById('sw_from_img').src=from.img;document.getElementById('sw_from_txt').textContent=from.id;
+ document.getElementById('sw_to_img').src=to.img;document.getElementById('sw_to_txt').textContent=to.id;calculateSwap();
 }
-window.addEventListener('resize',()=>{if(document.getElementById('chart_modal').style.display==='flex')drawDemoChart();});
+function calculateSwap(){
+ const amount=Number(document.getElementById('sw_val').value),from=assets.find(a=>a.id===swapFrom),to=assets.find(a=>a.id===swapTo);
+ document.getElementById('sw_res').value=amount>0?((amount*from.price)/to.price).toFixed(6):'0.0';
+}
+function demoNotice(){alert('Демо-режим: это только пример расчёта. Реальный обмен отключён.');}
+function openInfo(asset){
+ document.getElementById('info_icon').textContent='';const img=document.createElement('img');img.src=asset.img;img.style.cssText='width:100%;height:100%;object-fit:cover';document.getElementById('info_icon').appendChild(img);
+ document.getElementById('info_name').textContent=asset.id==='TON'?'GRAM':asset.id;
+ document.getElementById('info_symbol').textContent=asset.name+' · DEMO';
+ document.getElementById('info_price').textContent=money(asset.price,asset.price<1?5:2);
+ document.getElementById('info_high').textContent=money(asset.price*1.04,5);
+ document.getElementById('info_low').textContent=money(asset.price*.96,5);
+ document.getElementById('coin_info_modal').style.display='flex';drawDemoChart(asset.price);
+}
+function drawDemoChart(price){
+ const canvas=document.getElementById('coin_chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=180,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const vals=Array.from({length:32},(_,i)=>price*(.96+(.025*Math.sin(i*.7))+(i/32)*.025));
+ ctx.strokeStyle='rgba(255,255,255,.08)';for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke();}
+ const min=Math.min(...vals),max=Math.max(...vals),pts=vals.map((v,i)=>({x:i/(vals.length-1)*w,y:h-12-(v-min)/(max-min||1)*(h-24)}));
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#9cff57';ctx.lineWidth=2.5;ctx.stroke();
+}
+function closeInfo(){document.getElementById('coin_info_modal').style.display='none';}
+window.addEventListener('load',init);
 </script>
 </body>
 </html>
